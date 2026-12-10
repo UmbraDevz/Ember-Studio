@@ -1,0 +1,177 @@
+// Resources for Ember Studio.
+#include <windows.h>
+#include <commctrl.h>
+#include "resource.h"
+
+CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "app.manifest"
+IDI_APP ICON "ember-studio.ico"
+IDR_DEFAULT_INI RCDATA "compilers.ini"
+
+IDR_MENU MENU
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "New File\tCtrl+N",               ID_FILE_NEW
+        MENUITEM "Open File...\tCtrl+O",           ID_FILE_OPEN
+        MENUITEM "Open Folder...\tCtrl+Shift+O",   ID_FILE_OPENDIR
+        MENUITEM SEPARATOR
+        MENUITEM "Save\tCtrl+S",                   ID_FILE_SAVE
+        MENUITEM "Save As...\tCtrl+Shift+S",       ID_FILE_SAVEAS
+        MENUITEM "Close Tab\tCtrl+W",              ID_FILE_CLOSETAB
+        MENUITEM SEPARATOR
+        MENUITEM "Reveal in File Explorer",        ID_FILE_OPENFOLDER
+        MENUITEM SEPARATOR
+        MENUITEM "Exit",                           ID_FILE_EXIT
+    END
+    POPUP "&Edit"
+    BEGIN
+        MENUITEM "Undo\tCtrl+Z",                   ID_EDIT_UNDO
+        MENUITEM "Redo\tCtrl+Y",                   ID_EDIT_REDO
+        MENUITEM SEPARATOR
+        MENUITEM "Cut\tCtrl+X",                    ID_EDIT_CUT
+        MENUITEM "Copy\tCtrl+C",                   ID_EDIT_COPY
+        MENUITEM "Paste\tCtrl+V",                  ID_EDIT_PASTE
+        MENUITEM "Select All\tCtrl+A",             ID_EDIT_SELECTALL
+        MENUITEM SEPARATOR
+        MENUITEM "Find\tCtrl+F",                   ID_EDIT_FIND
+        MENUITEM "Find Next\tF3",                  ID_EDIT_FINDNEXT
+        MENUITEM "Find Previous\tShift+F3",        ID_EDIT_FINDPREV
+        MENUITEM "Go to Line...\tCtrl+G",          ID_EDIT_GOTO
+        MENUITEM SEPARATOR
+        MENUITEM "Toggle Comment\tCtrl+/",         ID_EDIT_COMMENT
+    END
+    POPUP "&View"
+    BEGIN
+        MENUITEM "Explorer\tCtrl+B",               ID_VIEW_EXPLORER
+        MENUITEM "Output Panel\tCtrl+J",           ID_VIEW_OUTPUT
+        MENUITEM "Dark Theme",                     ID_VIEW_THEME
+        MENUITEM SEPARATOR
+        MENUITEM "Zoom In\tCtrl+=",                ID_VIEW_ZOOMIN
+        MENUITEM "Zoom Out\tCtrl+-",               ID_VIEW_ZOOMOUT
+        MENUITEM "Reset Zoom\tCtrl+0",             ID_VIEW_ZOOMRESET
+        MENUITEM SEPARATOR
+        MENUITEM "Language...",                    ID_VIEW_LANGUAGE
+        MENUITEM "Welcome Page",                   ID_VIEW_WELCOME
+    END
+    POPUP "&Build"
+    BEGIN
+        MENUITEM "Compile\tF7",                    ID_BUILD_COMPILE
+        MENUITEM "Compile and Run\tF5",            ID_BUILD_RUN
+        MENUITEM "Run Without Compiling\tCtrl+F5", ID_BUILD_RUNONLY
+        MENUITEM "Stop\tCtrl+F2",                  ID_BUILD_STOP
+        MENUITEM SEPARATOR
+        MENUITEM "Custom Command...\tCtrl+Shift+B", ID_BUILD_CUSTOM
+        MENUITEM "Clear Output",                   ID_BUILD_CLEAROUT
+    END
+    POPUP "&Tools"
+    BEGIN
+        MENUITEM "Compilers...",                   ID_TOOLS_COMPILERS
+        MENUITEM "Compiler Settings",              ID_TOOLS_SETTINGS
+        MENUITEM "Reload Compiler Settings",       ID_TOOLS_RELOAD
+        MENUITEM SEPARATOR
+        MENUITEM "Restore Default Settings...",    ID_TOOLS_RESET
+    END
+    POPUP "&Help"
+    BEGIN
+        MENUITEM "About Ember Studio",             ID_HELP_ABOUT
+    END
+END
+
+IDR_ACCEL ACCELERATORS
+BEGIN
+    "N",        ID_FILE_NEW,        VIRTKEY, CONTROL
+    "O",        ID_FILE_OPEN,       VIRTKEY, CONTROL
+    "O",        ID_FILE_OPENDIR,    VIRTKEY, CONTROL, SHIFT
+    "S",        ID_FILE_SAVE,       VIRTKEY, CONTROL
+    "S",        ID_FILE_SAVEAS,     VIRTKEY, CONTROL, SHIFT
+    "W",        ID_FILE_CLOSETAB,   VIRTKEY, CONTROL
+    VK_F4,      ID_FILE_CLOSETAB,   VIRTKEY, CONTROL
+    VK_TAB,     ID_FILE_NEXTTAB,    VIRTKEY, CONTROL
+    VK_TAB,     ID_FILE_PREVTAB,    VIRTKEY, CONTROL, SHIFT
+    "Z",        ID_EDIT_UNDO,       VIRTKEY, CONTROL
+    "Y",        ID_EDIT_REDO,       VIRTKEY, CONTROL
+    "Z",        ID_EDIT_REDO,       VIRTKEY, CONTROL, SHIFT
+    "X",        ID_EDIT_CUT,        VIRTKEY, CONTROL
+    "C",        ID_EDIT_COPY,       VIRTKEY, CONTROL
+    "V",        ID_EDIT_PASTE,      VIRTKEY, CONTROL
+    VK_INSERT,  ID_EDIT_PASTE,      VIRTKEY, SHIFT
+    "A",        ID_EDIT_SELECTALL,  VIRTKEY, CONTROL
+    "F",        ID_EDIT_FIND,       VIRTKEY, CONTROL
+    VK_F3,      ID_EDIT_FINDNEXT,   VIRTKEY
+    VK_F3,      ID_EDIT_FINDPREV,   VIRTKEY, SHIFT
+    "G",        ID_EDIT_GOTO,       VIRTKEY, CONTROL
+    VK_OEM_2,   ID_EDIT_COMMENT,    VIRTKEY, CONTROL
+    VK_DIVIDE,  ID_EDIT_COMMENT,    VIRTKEY, CONTROL
+    "B",        ID_VIEW_EXPLORER,   VIRTKEY, CONTROL
+    "J",        ID_VIEW_OUTPUT,     VIRTKEY, CONTROL
+    VK_OEM_PLUS, ID_VIEW_ZOOMIN,    VIRTKEY, CONTROL
+    VK_ADD,     ID_VIEW_ZOOMIN,     VIRTKEY, CONTROL
+    VK_OEM_MINUS, ID_VIEW_ZOOMOUT,  VIRTKEY, CONTROL
+    VK_SUBTRACT, ID_VIEW_ZOOMOUT,   VIRTKEY, CONTROL
+    "0",        ID_VIEW_ZOOMRESET,  VIRTKEY, CONTROL
+    VK_F7,      ID_BUILD_COMPILE,   VIRTKEY
+    VK_F9,      ID_BUILD_COMPILE,   VIRTKEY, CONTROL
+    VK_F5,      ID_BUILD_RUN,       VIRTKEY
+    VK_F9,      ID_BUILD_RUN,       VIRTKEY
+    VK_F5,      ID_BUILD_RUNONLY,   VIRTKEY, CONTROL
+    VK_F2,      ID_BUILD_STOP,      VIRTKEY, CONTROL
+    "B",        ID_BUILD_CUSTOM,    VIRTKEY, CONTROL, SHIFT
+END
+
+IDD_CUSTOM DIALOGEX 0, 0, 340, 110
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Run a Custom Command"
+FONT 9, "Segoe UI", 0, 0, 1
+BEGIN
+    LTEXT           "Command (runs in cmd.exe in the file's folder; output appears below the editor):", -1, 7, 8, 326, 10
+    EDITTEXT        IDC_CUSTOM_CMD, 7, 21, 326, 13, ES_AUTOHSCROLL
+    LTEXT           "Placeholders: {file} full path, {dir} folder, {name} name without extension, {ext} extension, {exe} = {dir}\\{name}.exe, {studio} this program.", -1, 7, 41, 326, 20
+    LTEXT           "Example:  g++ -O3 ""{file}"" -o ""{exe}"" && ""{exe}""", -1, 7, 64, 326, 10
+    DEFPUSHBUTTON   "Run", IDOK, 229, 89, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 283, 89, 50, 14
+END
+
+IDD_COMPILERS DIALOGEX 0, 0, 480, 260
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Compilers"
+FONT 9, "Segoe UI", 0, 0, 1
+BEGIN
+    LTEXT           "Languages Ember Studio knows. Double-click a language that is not installed to open its download page.", -1, 7, 7, 466, 10
+    CONTROL         "", IDC_COMPILER_LIST, "SysListView32", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 7, 20, 466, 213
+    PUSHBUTTON      "&Get Compiler...", IDC_GET_COMPILER, 7, 239, 70, 14
+    PUSHBUTTON      "&Edit Settings...", IDC_EDIT_SETTINGS, 81, 239, 70, 14
+    DEFPUSHBUTTON   "Close", IDOK, 423, 239, 50, 14
+END
+
+IDD_ABOUT DIALOGEX 0, 0, 260, 140
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "About Ember Studio"
+FONT 9, "Segoe UI", 0, 0, 1
+BEGIN
+    ICON            IDI_APP, -1, 7, 7, 21, 20
+    LTEXT           "", IDC_ABOUT_TEXT, 36, 7, 217, 105
+    DEFPUSHBUTTON   "OK", IDOK, 203, 119, 50, 14
+END
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "Ember Studio - compile and run code in any language"
+            VALUE "FileVersion", "1.0.0.0"
+            VALUE "ProductName", "Ember Studio"
+            VALUE "ProductVersion", "1.0.0.0"
+            VALUE "OriginalFilename", "EmberStudio.exe"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
